@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/header :: head('Students')}"></head>
+<body>
+  <div th:replace="~{fragments/header :: nav}"></div>
+
+  <div class="container">
+    <div th:replace="~{fragments/header :: messages}"></div>
+
+    <div class="d-flex justify-content-between mb-3">
+      <form class="d-flex" method="get" th:action="@{/students}">
+        <input class="form-control me-2" name="keyword" th:value="${keyword}"
+               placeholder="Search name, email, course">
+        <button class="btn btn-outline-primary">Search</button>
+      </form>
+      <a class="btn btn-primary" th:href="@{/students/new}">+ Add Student</a>
+    </div>
+
+    <p class="text-muted">
+      Total: <span th:text="${students.totalElements}">0</span> students
+    </p>
+
+    <table class="table table-bordered align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>ID</th><th>Name</th><th>Email</th><th>Phone</th>
+          <th>Course</th><th>Age</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr th:each="s : ${students.content}">
+          <td th:text="${s.id}"></td>
+          <td th:text="${s.name}"></td>
+          <td th:text="${s.email}"></td>
+          <td th:text="${s.phone}"></td>
+          <td th:text="${s.course.name}"></td>
+          <td th:text="${s.age}"></td>
+          <td>
+            <a class="btn btn-sm btn-warning"
+               th:href="@{/students/edit/{id}(id=${s.id})}">Edit</a>
+            <form class="d-inline" method="post"
+                  th:action="@{/students/delete/{id}(id=${s.id})}"
+                  onsubmit="return confirm('Delete this student?')">
+              <button class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+        <tr th:if="${students.empty}">
+          <td colspan="7" class="text-center text-muted">No students found</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <nav th:if="${students.totalPages > 1}">
+      <ul class="pagination">
+        <li class="page-item" th:classappend="${students.first} ? 'disabled'">
+          <a class="page-link"
+             th:href="@{/students(keyword=${keyword}, page=${students.number - 1})}">Previous</a>
+        </li>
+        <li class="page-item" th:each="i : ${#numbers.sequence(0, students.totalPages - 1)}"
+            th:classappend="${i == students.number} ? 'active'">
+          <a class="page-link"
+             th:href="@{/students(keyword=${keyword}, page=${i})}" th:text="${i + 1}"></a>
+        </li>
+        <li class="page-item" th:classappend="${students.last} ? 'disabled'">
+          <a class="page-link"
+             th:href="@{/students(keyword=${keyword}, page=${students.number + 1})}">Next</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</body>
+</html>

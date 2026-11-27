@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/header :: head('Student Form')}"></head>
+<body>
+  <div th:replace="~{fragments/header :: nav}"></div>
+
+  <div class="container" style="max-width: 600px">
+    <h3 th:text="${student.id == null} ? 'Add Student' : 'Edit Student'">Student</h3>
+
+    <form method="post" novalidate th:object="${student}"
+          th:action="${student.id == null} ? @{/students} : @{/students/edit/{id}(id=${student.id})}">
+
+      <div class="mb-3">
+        <input class="form-control" th:field="*{name}" placeholder="Name"
+               th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:errors="*{name}"></div>
+      </div>
+
+      <div class="mb-3">
+        <input class="form-control" type="email" th:field="*{email}" placeholder="Email"
+               th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:errors="*{email}"></div>
+      </div>
+
+      <div class="mb-3">
+        <input class="form-control" th:field="*{phone}" placeholder="Phone (optional)">
+      </div>
+
+	  <div class="mb-3">
+	    <select class="form-select" th:field="*{course.id}"
+	            th:classappend="${#fields.hasErrors('course')} ? 'is-invalid'">
+	      <option value="">-- Select Course --</option>
+	      <option th:each="c : ${courses}" th:value="${c.id}" th:text="${c.name}"></option>
+	    </select>
+	    <div class="invalid-feedback" th:errors="*{course}"></div>
+	  </div>
+
+      <div class="mb-3">
+        <input class="form-control" type="number" th:field="*{age}" placeholder="Age"
+               th:classappend="${#fields.hasErrors('age')} ? 'is-invalid'">
+        <div class="invalid-feedback" th:errors="*{age}"></div>
+      </div>
+
+      <button class="btn btn-success">Save</button>
+      <a class="btn btn-secondary" th:href="@{/students}">Cancel</a>
+    </form>
+  </div>
+</body>
+</html>
