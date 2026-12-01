@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/header :: head('Access denied')}"></head>
+<body>
+  <div th:replace="~{fragments/header :: nav}"></div>
+  <div class="container text-center mt-5">
+    <h1 class="display-3">403</h1>
+    <p class="lead">You do not have permission to do this.</p>
+    <a class="btn btn-primary" th:href="@{/students}">Back to Students</a>
+  </div>
+</body>
+</html>

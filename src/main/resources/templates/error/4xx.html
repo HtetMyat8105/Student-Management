@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/header :: head('Error')}"></head>
+<body>
+  <div th:replace="~{fragments/header :: nav}"></div>
+  <div class="container text-center mt-5">
+    <h1 class="display-3" th:text="${status}">Error</h1>
+    <p class="lead" th:text="${error}">Something went wrong</p>
+    <p class="text-muted"
+       th:text="${message != null and !#strings.isEmpty(message)} ? ${message} : 'Please go back and try again.'"></p>
+    <a class="btn btn-primary" th:href="@{/students}">Back to Students</a>
+  </div>
+</body>
+</html>
