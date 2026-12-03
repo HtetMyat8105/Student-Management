@@ -38,10 +38,11 @@
           <td>
             <a class="btn btn-sm btn-warning"
                th:href="@{/students/edit/{id}(id=${s.id})}">Edit</a>
-		    <form class="d-inline" method="post" th:if="${isAdmin}"
-			   th:action="@{/students/delete/{id}(id=${s.id})}"
-			   onsubmit="return confirm('Delete this student?')">
-            </form>
+			   <form class="d-inline" method="post" th:if="${isAdmin}"
+			         th:action="@{/students/delete/{id}(id=${s.id})}"
+			         onsubmit="return confirm('Delete this student?')">
+			     <button class="btn btn-sm btn-danger">Delete</button>
+			   </form>
           </td>
         </tr>
         <tr th:if="${students.empty}">

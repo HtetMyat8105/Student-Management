@@ -1,14 +1,19 @@
 package com.example.demo.security;
 
+import java.io.IOException;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 @Configuration
 @EnableWebSecurity
@@ -26,54 +31,24 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests(auth -> auth
 
-               
-                .requestMatchers(
-                        "/login",
-                        "/register",
-                        "/error",
-                        "/error/**"
-                ).permitAll()
+                
+                .requestMatchers("/login", "/register",
+                        "/error", "/error/**",
+                        "/css/**", "/js/**", "/images/**").permitAll()
 
                 
-                .requestMatchers(
-                        HttpMethod.POST,
-                        "/students/delete/**"
-                ).hasRole("ADMIN")
+                .requestMatchers("/admin/**", "/students/**").hasRole("ADMIN")
+                .requestMatchers("/teacher/**").hasRole("TEACHER")
+                .requestMatchers("/student/**").hasRole("STUDENT")
 
-               
-                .requestMatchers("/admin/**").hasRole("ADMIN")
-
-               
+                
                 .anyRequest().authenticated()
             )
-
-
-    .formLogin(form -> form
-    .loginPage("/login")
-    .successHandler((request, response, authentication) -> {
-
-        String role = authentication.getAuthorities()
-                .stream()
-                .findFirst()
-                .map(authority -> authority.getAuthority())
-                .orElse("");
-
-        if ("ROLE_ADMIN".equals(role)) {
-            response.sendRedirect("/students");
-        } 
-        else if ("ROLE_STUDENT".equals(role)) {
-            response.sendRedirect("/student/dashboard");
-        } 
-        else if ("ROLE_TEACHER".equals(role)) {
-            response.sendRedirect("/teacher/dashboard");
-        } 
-        else {
-            response.sendRedirect("/login?error");
-        }
-    })
-    .permitAll()
-)
-
+            .formLogin(form -> form
+                .loginPage("/login")
+                .successHandler(this::redirectByRole)
+                .permitAll()
+            )
             .logout(logout -> logout
                 .logoutUrl("/logout")
                 .logoutSuccessUrl("/login?logout")
@@ -81,5 +56,28 @@ public class SecurityConfig {
             );
 
         return http.build();
+    }
+
+   
+    private void redirectByRole(HttpServletRequest request,
+                                HttpServletResponse response,
+                                Authentication authentication) throws IOException {
+
+        String target;
+        if (hasRole(authentication, "ROLE_ADMIN")) {
+            target = "/students";
+        } else if (hasRole(authentication, "ROLE_STUDENT")) {
+            target = "/student/dashboard";
+        } else if (hasRole(authentication, "ROLE_TEACHER")) {
+            target = "/teacher/dashboard";
+        } else {
+            target = "/login?error";
+        }
+        response.sendRedirect(request.getContextPath() + target);
+    }
+
+    private boolean hasRole(Authentication authentication, String role) {
+        return authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals(role));
     }
 }

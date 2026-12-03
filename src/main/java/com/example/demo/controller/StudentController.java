@@ -43,7 +43,7 @@ import com.example.demo.service.StudentService;
 import jakarta.validation.Valid;
 
 @Controller
-
+@PreAuthorize("hasRole('ADMIN')")
 @RequestMapping("/students")
 
 public class StudentController {
