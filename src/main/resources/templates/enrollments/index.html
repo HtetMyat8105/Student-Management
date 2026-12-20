@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/main :: layout('Enrollments', 'enrollments', ~{::section})}">
+
+<body>
+<section>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3>Enrollment Management</h3>
+            <p class="text-muted mb-0">
+                Manage student course enrollments
+            </p>
+        </div>
+
+        <a th:href="@{/enrollments/new}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Enroll Student
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Student</th>
+                        <th>Course</th>
+                        <th>Enrollment Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="enrollment : ${enrollments}">
+
+                        <td th:text="${enrollment.id}"></td>
+
+                        <td th:text="${enrollment.student.name}"></td>
+
+                        <td th:text="${enrollment.course.name}"></td>
+
+                        <td th:text="${enrollment.enrollmentDate}"></td>
+
+                        <td>
+                            <span class="badge bg-success"
+                                  th:text="${enrollment.status}">
+                            </span>
+                        </td>
+
+                        <td>
+                            <form th:action="@{/enrollments/delete/{id}(id=${enrollment.id})}"
+                                  method="post"
+                                  onsubmit="return confirm('Delete this enrollment?');">
+
+                                <button type="submit"
+                                        class="btn btn-sm btn-danger">
+                                    Delete
+                                </button>
+
+                            </form>
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(enrollments)}">
+                        <td colspan="6"
+                            class="text-center text-muted py-4">
+                            No enrollments found.
+                        </td>
+                    </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

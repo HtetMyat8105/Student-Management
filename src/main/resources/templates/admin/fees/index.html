@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fee Management</title>
+</head>
+<body>
+
+<th:block th:replace="~{layout/main :: layout('Fee Management', 'fees', ~{::section})}">
+
+<section class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Fee Management</h2>
+            <p class="text-muted mb-0">Manage student fees and payments</p>
+        </div>
+
+        <a th:href="@{/admin/fees/create}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Add Fee
+        </a>
+    </div>
+
+    <div th:if="${successMessage}"
+         class="alert alert-success"
+         th:text="${successMessage}">
+    </div>
+
+    <div th:if="${errorMessage}"
+         class="alert alert-danger"
+         th:text="${errorMessage}">
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Student</th>
+                            <th>Fee Type</th>
+                            <th>Total Amount</th>
+                            <th>Paid Amount</th>
+                            <th>Remaining</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="fee, stat : ${fees}">
+
+                            <td th:text="${stat.count}"></td>
+
+                            <td th:text="${fee.student.name}"></td>
+
+                            <td th:text="${fee.feeType}"></td>
+
+                            <td th:text="${#numbers.formatDecimal(fee.totalAmount, 1, 2)}"></td>
+
+                            <td th:text="${#numbers.formatDecimal(fee.paidAmount, 1, 2)}"></td>
+
+                            <td th:text="${#numbers.formatDecimal(fee.totalAmount - fee.paidAmount, 1, 2)}"></td>
+
+                            <td th:text="${fee.dueDate}"></td>
+
+                            <td>
+                                <span th:if="${fee.paymentStatus == 'PAID'}"
+                                      class="badge bg-success">PAID</span>
+
+                                <span th:if="${fee.paymentStatus == 'PARTIAL'}"
+                                      class="badge bg-warning text-dark">PARTIAL</span>
+
+                                <span th:if="${fee.paymentStatus == 'UNPAID'}"
+                                      class="badge bg-secondary">UNPAID</span>
+
+                                <span th:if="${fee.paymentStatus == 'OVERDUE'}"
+                                      class="badge bg-danger">OVERDUE</span>
+                            </td>
+
+                            <td>
+                                <div class="d-flex gap-2">
+
+                                    <a th:href="@{/admin/fees/edit/{id}(id=${fee.id})}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+
+                                    <form th:action="@{/admin/fees/delete/{id}(id=${fee.id})}"
+                                          method="post"
+                                          onsubmit="return confirm('Delete this fee?')">
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(fees)}">
+                            <td colspan="9" class="text-center text-muted py-4">
+                                No fee records found.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+</th:block>
+
+</body>
+</html>

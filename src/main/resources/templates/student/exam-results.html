@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Exam Results</title>
+</head>
+<body>
+
+<th:block th:replace="~{layout/main :: layout('My Exam Results', 'exam-results', ~{::section})}">
+
+<section class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">My Exam Results</h2>
+        <p class="text-muted mb-0">
+            View your examination marks and grades.
+        </p>
+    </div>
+
+    <div th:if="${profileNotFound}"
+         class="alert alert-warning">
+        Student profile not found. Please contact the administrator.
+    </div>
+
+    <div th:unless="${profileNotFound}">
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>#</th>
+                                <th>Exam Name</th>
+                                <th>Course</th>
+                                <th>Marks Obtained</th>
+                                <th>Total Marks</th>
+                                <th>Grade</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="result, stat : ${results}">
+
+                                <td th:text="${stat.count}"></td>
+
+                                <td th:text="${result.exam.examName}"></td>
+
+                                <td th:text="${result.exam.course.name}"></td>
+
+                                <td th:text="${result.marksObtained}"></td>
+
+                                <td th:text="${result.exam.totalMarks}"></td>
+
+                                <td>
+                                    <span class="badge bg-primary"
+                                          th:text="${result.grade}">
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span th:if="${result.resultStatus == 'PASS'}"
+                                          class="badge bg-success">
+                                        PASS
+                                    </span>
+
+                                    <span th:if="${result.resultStatus == 'FAIL'}"
+                                          class="badge bg-danger">
+                                        FAIL
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(results)}">
+                                <td colspan="7"
+                                    class="text-center text-muted py-4">
+                                    No exam results available yet.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+</th:block>
+
+</body>
+</html>

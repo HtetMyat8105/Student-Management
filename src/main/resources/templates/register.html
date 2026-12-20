@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 
@@ -6,112 +7,209 @@
 
 <body>
 
-<div th:replace="~{fragments/header :: nav}"></div>
+    <div th:replace="~{fragments/header :: nav}"></div>
 
-<div class="container py-4" style="max-width: 480px;">
+    <div class="container py-4" style="max-width: 600px;">
 
-    <div class="card shadow-sm border-0">
-        <div class="card-body p-4">
+        <div class="card shadow-sm border-0">
 
-            <h3 class="mb-2">Create Student Account</h3>
+            <div class="card-body p-4">
 
-            <p class="text-muted mb-4">
-                Register your account to access the university system.
-            </p>
+                <h3 class="mb-2">Create Student Account</h3>
 
-            <div class="alert alert-danger"
-                 th:if="${registerError}"
-                 th:text="${registerError}">
-            </div>
+                <p class="text-muted mb-4">
+                    Register your account to access the university system.
+                </p>
 
-            <form th:action="@{/register}"
-                  th:object="${registerForm}"
-                  method="post">
-
-                <div class="mb-3">
-                    <label class="form-label">Username</label>
-
-                    <input type="text"
-                           th:field="*{username}"
-                           class="form-control"
-                           placeholder="Enter username">
-
-                    <small class="text-danger"
-                           th:errors="*{username}">
-                    </small>
+                <!-- Registration Error -->
+                <div class="alert alert-danger"
+                     th:if="${registerError}"
+                     th:text="${registerError}">
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Email</label>
+                <form th:action="@{/register}"
+                      th:object="${registerForm}"
+                      method="post">
 
-                    <input type="email"
-                           th:field="*{email}"
-                           class="form-control"
-                           placeholder="Enter email">
+                    <!-- Student Information -->
+                    <h5 class="mb-3">Student Information</h5>
 
-                    <small class="text-danger"
-                           th:errors="*{email}">
-                    </small>
+                    <div class="mb-3">
+
+                        <label class="form-label">Full Name</label>
+
+                        <input type="text"
+                               th:field="*{name}"
+                               class="form-control"
+                               placeholder="Enter your full name">
+
+                        <small class="text-danger"
+                               th:errors="*{name}">
+                        </small>
+
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">Phone</label>
+
+                            <input type="text"
+                                   th:field="*{phone}"
+                                   class="form-control"
+                                   placeholder="Enter phone number">
+
+                            <small class="text-danger"
+                                   th:errors="*{phone}">
+                            </small>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <label class="form-label">Age</label>
+
+                            <input type="number"
+                                   th:field="*{age}"
+                                   class="form-control"
+                                   placeholder="Enter age"
+                                   min="1"
+                                   max="100">
+
+                            <small class="text-danger"
+                                   th:errors="*{age}">
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Course Selection -->
+                    <div class="mb-3">
+
+                        <label class="form-label">Select Course</label>
+
+                        <select th:field="*{courseId}"
+                                class="form-select">
+
+                            <option value="">-- Select Course --</option>
+
+                            <option th:each="course : ${courses}"
+                                    th:value="${course.id}"
+                                    th:text="${course.courseCode + ' - ' + course.name}">
+                            </option>
+
+                        </select>
+
+                        <small class="text-danger"
+                               th:errors="*{courseId}">
+                        </small>
+
+                    </div>
+
+                    <hr class="my-4">
+
+                    <!-- Account Information -->
+                    <h5 class="mb-3">Account Information</h5>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Username</label>
+
+                        <input type="text"
+                               th:field="*{username}"
+                               class="form-control"
+                               placeholder="Enter username">
+
+                        <small class="text-danger"
+                               th:errors="*{username}">
+                        </small>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Email</label>
+
+                        <input type="email"
+                               th:field="*{email}"
+                               class="form-control"
+                               placeholder="Enter email">
+
+                        <small class="text-danger"
+                               th:errors="*{email}">
+                        </small>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Password</label>
+
+                        <input type="password"
+                               th:field="*{password}"
+                               class="form-control"
+                               placeholder="At least 8 characters">
+
+                        <small class="text-danger"
+                               th:errors="*{password}">
+                        </small>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Confirm Password</label>
+
+                        <input type="password"
+                               th:field="*{confirmPassword}"
+                               class="form-control"
+                               placeholder="Enter password again">
+
+                        <small class="text-danger"
+                               th:errors="*{confirmPassword}">
+                        </small>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">Account Role</label>
+
+                        <input type="text"
+                               class="form-control"
+                               value="STUDENT"
+                               disabled>
+
+                        <small class="text-muted">
+                            Public registration is for students only.
+                        </small>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+                        Create Student Account
+                    </button>
+
+                </form>
+
+                <div class="text-center mt-3">
+
+                    <span class="text-muted">
+                        Already have an account?
+                    </span>
+
+                    <a th:href="@{/login}">Login</a>
+
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label">Password</label>
-
-                    <input type="password"
-                           th:field="*{password}"
-                           class="form-control"
-                           placeholder="At least 8 characters">
-
-                    <small class="text-danger"
-                           th:errors="*{password}">
-                    </small>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Confirm Password</label>
-
-                    <input type="password"
-                           th:field="*{confirmPassword}"
-                           class="form-control"
-                           placeholder="Enter password again">
-
-                    <small class="text-danger"
-                           th:errors="*{confirmPassword}">
-                    </small>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Account Role</label>
-                    <input type="text"
-                           class="form-control"
-                           value="STUDENT"
-                           disabled>
-                    <small class="text-muted">
-                        Public registration is for students only.
-                    </small>
-                </div>
-
-                <button type="submit"
-                        class="btn btn-primary w-100">
-                    Create Account
-                </button>
-
-            </form>
-			
-			<div class="text-center mt-3">
-			    <span class="text-muted">Don't have an account?</span>
-			    <a th:href="@{/register}">Register here</a>
-			</div>
-
-            <div class="text-center mt-3">
-                <span class="text-muted">Already have an account?</span>
-                <a th:href="@{/login}">Login</a>
             </div>
 
         </div>
-    </div>
 
-</div>
+    </div>
 
 </body>
 </html>

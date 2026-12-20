@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/main :: layout('Teacher Attendance', 'attendance', ~{::section})}">
+
+<body>
+<section>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Attendance Management</h3>
+            <p class="text-muted mb-0">
+                Select one of your assigned courses.
+            </p>
+        </div>
+    </div>
+
+    <div th:if="${successMessage}"
+         class="alert alert-success"
+         th:text="${successMessage}"></div>
+
+    <div th:if="${errorMessage}"
+         class="alert alert-danger"
+         th:text="${errorMessage}"></div>
+
+    <div class="row g-3">
+
+        <div class="col-md-6 col-lg-4"
+             th:each="course : ${courses}">
+
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between mb-3">
+                        <span class="badge bg-primary"
+                              th:text="${course.courseCode}">
+                        </span>
+
+                        <i class="bi bi-journal-check fs-4 text-primary"></i>
+                    </div>
+
+                    <h5 class="fw-bold"
+                        th:text="${course.name}">
+                    </h5>
+
+                    <p class="text-muted small"
+                       th:text="${course.description}">
+                    </p>
+
+                    <a class="btn btn-primary w-100"
+                       th:href="@{/teacher/attendance/students(courseId=${course.id})}">
+                        <i class="bi bi-people"></i>
+                        View Students
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div th:if="${#lists.isEmpty(courses)}"
+         class="alert alert-info mt-3">
+        No courses have been assigned to you yet.
+    </div>
+
+    <div class="mt-4">
+        <a th:href="@{/teacher/dashboard}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i>
+            Back to Dashboard
+        </a>
+    </div>
+
+</section>
+</body>
+</html>

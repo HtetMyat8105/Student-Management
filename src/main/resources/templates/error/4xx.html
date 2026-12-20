@@ -8,7 +8,7 @@
     <p class="lead" th:text="${error}">Something went wrong</p>
     <p class="text-muted"
        th:text="${message != null and !#strings.isEmpty(message)} ? ${message} : 'Please go back and try again.'"></p>
-    <a class="btn btn-primary" th:href="@{/students}">Back to Students</a>
+   <a class="btn btn-primary" th:href="@{/}">Back to Home</a>
   </div>
 </body>
 </html>

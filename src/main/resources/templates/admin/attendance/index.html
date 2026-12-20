@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Attendance Management</title>
+</head>
+
+<body>
+
+<th:block th:replace="~{layout/main :: layout('Attendance Management', 'attendance', ~{::section})}">
+
+<section class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Attendance Management</h2>
+            <p class="text-muted">Record student attendance</p>
+        </div>
+        <a th:href="@{/admin/attendance/history}"
+           class="btn btn-outline-primary">
+            View Attendance History
+        </a>
+    </div>
+
+    <div th:if="${successMessage}"
+         class="alert alert-success"
+         th:text="${successMessage}">
+    </div>
+
+    <div th:if="${errorMessage}"
+         class="alert alert-danger"
+         th:text="${errorMessage}">
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Record Attendance</h5>
+        </div>
+
+        <div class="card-body">
+
+            <form th:action="@{/admin/attendance/mark}"
+                  method="post">
+
+                <input type="hidden"
+                       th:name="${_csrf.parameterName}"
+                       th:value="${_csrf.token}">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label">Student</label>
+                        <select name="studentId"
+                                class="form-select"
+                                required>
+                            <option value="">Select Student</option>
+                            <option th:each="student : ${students}"
+                                    th:value="${student.id}"
+                                    th:text="${student.name + ' (' + student.email + ')'}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Course</label>
+                        <select name="courseId"
+                                class="form-select"
+                                required>
+                            <option value="">Select Course</option>
+                            <option th:each="course : ${courses}"
+                                    th:value="${course.id}"
+                                    th:text="${course.name}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Attendance Date</label>
+                        <input type="date"
+                               name="attendanceDate"
+                               class="form-control"
+                               th:value="${attendanceDate}"
+                               th:max="${attendanceDate}"
+                               required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Status</label>
+                        <select name="status"
+                                class="form-select"
+                                required>
+                            <option value="">Select Status</option>
+                            <option th:each="status : ${attendanceStatuses}"
+                                    th:value="${status}"
+                                    th:text="${status}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Remarks</label>
+                        <textarea name="remarks"
+                                  class="form-control"
+                                  rows="3"
+                                  maxlength="255"
+                                  placeholder="Optional remarks">
+                        </textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Save Attendance
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+
+        </div>
+    </div>
+	
+	</section>
+	</th:block>
+</body>
+</html>

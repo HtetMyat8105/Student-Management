@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Attendance</title>
+</head>
+<body>
+
+<th:block th:replace="~{layout/main :: layout('My Attendance', 'attendance', ~{::section})}">
+
+<section class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h2>My Attendance</h2>
+        <p class="text-muted">View your attendance records and summary.</p>
+    </div>
+
+    <div th:if="${profileNotFound}" class="alert alert-warning">
+        Student profile not found. Please contact the administrator.
+    </div>
+
+    <div th:unless="${profileNotFound}">
+
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <p class="text-muted mb-1">Present</p>
+                        <h3 class="text-success" th:text="${presentCount}">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <p class="text-muted mb-1">Absent</p>
+                        <h3 class="text-danger" th:text="${absentCount}">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <p class="text-muted mb-1">Late</p>
+                        <h3 class="text-warning" th:text="${lateCount}">0</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-body">
+                        <p class="text-muted mb-1">Excused</p>
+                        <h3 class="text-info" th:text="${excusedCount}">0</h3>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0">Attendance History</h5>
+            </div>
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Course</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr th:each="attendance, stat : ${attendances}">
+                                <td th:text="${stat.count}"></td>
+                                <td th:text="${attendance.course.name}"></td>
+                                <td th:text="${attendance.attendanceDate}"></td>
+
+                                <td>
+                                    <span class="badge bg-success"
+                                          th:if="${attendance.status.name() == 'PRESENT'}">
+                                        PRESENT
+                                    </span>
+
+                                    <span class="badge bg-danger"
+                                          th:if="${attendance.status.name() == 'ABSENT'}">
+                                        ABSENT
+                                    </span>
+
+                                    <span class="badge bg-warning text-dark"
+                                          th:if="${attendance.status.name() == 'LATE'}">
+                                        LATE
+                                    </span>
+
+                                    <span class="badge bg-info text-dark"
+                                          th:if="${attendance.status.name() == 'EXCUSED'}">
+                                        EXCUSED
+                                    </span>
+                                </td>
+
+                                <td th:text="${attendance.remarks != null and !#strings.isEmpty(attendance.remarks) ? attendance.remarks : '-'}"></td>
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(attendances)}">
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    No attendance records available yet.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+	</section>
+	</th:block>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Fees</title>
+</head>
+
+<body>
+
+<th:block th:replace="~{layout/main :: layout('My Fees', 'fees', ~{::section})}">
+
+<section class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">My Fees</h2>
+        <p class="text-muted">
+            View your fee records and payment information.
+        </p>
+    </div>
+
+    <div th:if="${profileNotFound}"
+         class="alert alert-warning">
+        Student profile not found. Please contact the administrator.
+    </div>
+
+    <div th:unless="${profileNotFound}">
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>No.</th>
+                                <th>Fee Type</th>
+                                <th>Total Amount</th>
+                                <th>Paid Amount</th>
+                                <th>Remaining</th>
+                                <th>Due Date</th>
+                                <th>Payment Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="fee, stat : ${fees}">
+
+                                <td th:text="${stat.count}"></td>
+
+                                <td th:text="${fee.feeType}"></td>
+
+                                <td th:text="${#numbers.formatDecimal(fee.totalAmount, 1, 2)}"></td>
+
+                                <td th:text="${#numbers.formatDecimal(fee.paidAmount, 1, 2)}"></td>
+
+                                <td th:text="${#numbers.formatDecimal(fee.totalAmount - fee.paidAmount, 1, 2)}"></td>
+
+                                <td th:text="${fee.dueDate}"></td>
+
+                                <td th:text="${fee.paymentDate != null ? fee.paymentDate : '-'}"></td>
+
+                                <td>
+                                    <span class="badge bg-success"
+                                          th:if="${fee.paymentStatus == 'PAID'}">
+                                        PAID
+                                    </span>
+
+                                    <span class="badge bg-warning text-dark"
+                                          th:if="${fee.paymentStatus == 'PARTIAL'}">
+                                        PARTIAL
+                                    </span>
+
+                                    <span class="badge bg-secondary"
+                                          th:if="${fee.paymentStatus == 'UNPAID'}">
+                                        UNPAID
+                                    </span>
+
+                                    <span class="badge bg-danger"
+                                          th:if="${fee.paymentStatus == 'OVERDUE'}">
+                                        OVERDUE
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(fees)}">
+                                <td colspan="8"
+                                    class="text-center text-muted py-4">
+                                    No fee records available yet.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+</th:block>
+
+</body>
+</html>

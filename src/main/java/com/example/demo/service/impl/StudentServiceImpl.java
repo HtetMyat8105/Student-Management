@@ -23,7 +23,9 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public Page<Student> getStudents(String keyword, int page, int size) {
-        Pageable pageable = PageRequest.of(page, size, Sort.by("id").descending());
+
+    	Pageable pageable = PageRequest.of(page, size, Sort.by("id").ascending());
+
         if (keyword == null || keyword.isBlank()) {
             return studentRepository.findAll(pageable);
         }

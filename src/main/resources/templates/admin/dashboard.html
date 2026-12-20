@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/main :: layout('Admin Dashboard', 'dashboard', ~{::section})}">
+
+<section>
+    <div class="container-fluid px-4 py-4">
+
+        <!-- Header -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="fw-bold text-dark mb-1">
+                    <i class="bi bi-speedometer2"></i>
+                    Admin Dashboard
+                </h2>
+                <p class="text-muted mb-0">
+                    Welcome to University Portal Management System
+                </p>
+            </div>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="btn btn-outline-danger">
+                    <i class="bi bi-box-arrow-right"></i> Logout
+                </button>
+            </form>
+        </div>
+
+        <!-- Statistics -->
+        <div class="row g-4 mb-4">
+
+            <div class="col-sm-6 col-xl-4">
+                <div class="card shadow-sm border-0 rounded-3 h-100">
+                    <div class="card-body p-4">
+                        <p class="text-muted">Total Students</p>
+                        <h2 class="fw-bold" th:text="${totalStudents}">0</h2>
+                        <a th:href="@{/students}" class="btn btn-sm btn-outline-primary">
+                            Manage Students
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-4">
+                <div class="card shadow-sm border-0 rounded-3 h-100">
+                    <div class="card-body p-4">
+                        <p class="text-muted">Total Courses</p>
+                        <h2 class="fw-bold" th:text="${totalCourses}">0</h2>
+                        <a th:href="@{/courses}" class="btn btn-sm btn-outline-success">
+                            Manage Courses
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-xl-4">
+                <div class="card shadow-sm border-0 rounded-3 h-100">
+                    <div class="card-body p-4">
+                        <p class="text-muted">Total Enrollments</p>
+                        <h2 class="fw-bold" th:text="${totalEnrollments}">0</h2>
+                        <a th:href="@{/enrollments}" class="btn btn-sm btn-outline-warning">
+                            Manage Enrollments
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Management Modules -->
+        <div class="card shadow-sm border-0 rounded-3 mb-4">
+            <div class="card-body p-4">
+
+                <h5 class="fw-bold mb-4">
+                    <i class="bi bi-grid"></i> Management Modules
+                </h5>
+
+                <div class="row g-3">
+
+                    <div class="col-6 col-md-4 col-xl-3">
+                        <a th:href="@{/students}" class="btn btn-outline-primary w-100 p-3">
+                            <i class="bi bi-people fs-4 d-block mb-2"></i>
+                            Students
+                        </a>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-xl-3">
+                        <a th:href="@{/admin/teachers}" class="btn btn-outline-primary w-100 p-3">
+                            <i class="bi bi-person-workspace fs-4 d-block mb-2"></i>
+                            Teachers
+                        </a>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-xl-3">
+                        <a th:href="@{/courses}" class="btn btn-outline-success w-100 p-3">
+                            <i class="bi bi-book fs-4 d-block mb-2"></i>
+                            Courses
+                        </a>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-xl-3">
+                        <a th:href="@{/enrollments}" class="btn btn-outline-warning w-100 p-3">
+                            <i class="bi bi-journal-check fs-4 d-block mb-2"></i>
+                            Enrollments
+                        </a>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-xl-3">
+                        <a th:href="@{/admin/attendance}" class="btn btn-outline-info w-100 p-3">
+                            <i class="bi bi-calendar-check fs-4 d-block mb-2"></i>
+                            Attendance
+                        </a>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-xl-3">
+                        <a th:href="@{/admin/exams}" class="btn btn-outline-danger w-100 p-3">
+                            <i class="bi bi-file-earmark-text fs-4 d-block mb-2"></i>
+                            Exams
+                        </a>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-xl-3">
+                        <a th:href="@{/admin/exam-results}" class="btn btn-outline-primary w-100 p-3">
+                            <i class="bi bi-award fs-4 d-block mb-2"></i>
+                            Exam Results
+                        </a>
+                    </div>
+
+                    <div class="col-6 col-md-4 col-xl-3">
+                        <a th:href="@{/admin/fees}" class="btn btn-outline-success w-100 p-3">
+                            <i class="bi bi-cash-stack fs-4 d-block mb-2"></i>
+                            Fees
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Students -->
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-body p-4">
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">
+                        <i class="bi bi-clock-history"></i>
+                        Recent Students
+                    </h5>
+
+                    <a th:href="@{/students}" class="btn btn-sm btn-primary">
+                        View All Students
+                    </a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Student Name</th>
+                                <th>Email</th>
+                                <th>Course</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr th:each="student : ${recentStudents}">
+                                <td th:text="${student.id}">1</td>
+                                <td th:text="${student.name}">Student Name</td>
+                                <td th:text="${student.email}">student@example.com</td>
+                                <td th:text="${student.course != null ? student.course.name : 'Not Assigned'}">
+                                    Course
+                                </td>
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(recentStudents)}">
+                                <td colspan="4" class="text-center text-muted py-4">
+                                    No students found.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+</html>

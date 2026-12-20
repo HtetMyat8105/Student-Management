@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fee Form</title>
+</head>
+<body>
+
+<th:block th:replace="~{layout/main :: layout('Fee Form', 'fees', ~{::section})}">
+
+<section class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h2 class="fw-bold"
+            th:text="${fee.id == null ? 'Add New Fee' : 'Edit Fee'}">
+            Fee Form
+        </h2>
+        <p class="text-muted">Enter student fee and payment information.</p>
+    </div>
+
+    <div th:if="${errorMessage}"
+         class="alert alert-danger"
+         th:text="${errorMessage}">
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+
+            <form th:action="@{/admin/fees/save}"
+                  th:object="${fee}"
+                  method="post">
+
+                <input type="hidden" th:field="*{id}">
+
+                <div class="mb-3">
+                    <label class="form-label">Student</label>
+
+                    <select th:field="*{student.id}" class="form-select">
+                        <option value="">Select Student</option>
+                        <option th:each="student : ${students.content}"
+                                th:value="${student.id}"
+                                th:text="${student.name}">
+                        </option>
+                    </select>
+
+                    <div class="text-danger small"
+                         th:errors="*{student}">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Fee Type</label>
+
+                    <input type="text"
+                           th:field="*{feeType}"
+                           class="form-control"
+                           placeholder="e.g. Tuition Fee">
+
+                    <div class="text-danger small"
+                         th:errors="*{feeType}">
+                    </div>
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Total Amount</label>
+
+                        <input type="number"
+                               th:field="*{totalAmount}"
+                               class="form-control"
+                               min="0.01"
+                               step="0.01"
+                               placeholder="Enter total amount">
+
+                        <div class="text-danger small"
+                             th:errors="*{totalAmount}">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Paid Amount</label>
+
+                        <input type="number"
+                               th:field="*{paidAmount}"
+                               class="form-control"
+                               min="0"
+                               step="0.01"
+                               placeholder="Enter paid amount">
+
+                        <div class="text-danger small"
+                             th:errors="*{paidAmount}">
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Due Date</label>
+
+                        <input type="date"
+                               th:field="*{dueDate}"
+                               class="form-control">
+
+                        <div class="text-danger small"
+                             th:errors="*{dueDate}">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Payment Date</label>
+
+                        <input type="date"
+                               th:field="*{paymentDate}"
+                               class="form-control">
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Remarks</label>
+
+                    <textarea th:field="*{remarks}"
+                              class="form-control"
+                              rows="3"
+                              placeholder="Optional remarks">
+                    </textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save"></i> Save Fee
+                    </button>
+
+                    <a th:href="@{/admin/fees}"
+                       class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</section>
+
+</th:block>
+
+</body>
+</html>

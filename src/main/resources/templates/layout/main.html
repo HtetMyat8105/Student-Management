@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      lang="en"
+      th:fragment="layout(title, active, content)">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title th:text="${title} + ' | University Portal'">
+        University Portal
+    </title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+
+    <!-- Sidebar Brand -->
+    <div class="sidebar-brand">
+        <i class="bi bi-mortarboard-fill"></i>
+        <span>University Portal</span>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <!-- ================= ADMIN MENU ================= -->
+        <th:block th:if="${currentRole == 'ADMIN'}">
+
+            <a class="side-link"
+               th:href="@{/admin}"
+               th:classappend="${active == 'dashboard'} ? 'active'">
+                <i class="bi bi-speedometer2"></i>
+                Admin Dashboard
+            </a>
+
+            <a class="side-link"
+               th:href="@{/students}"
+               th:classappend="${active == 'students'} ? 'active'">
+                <i class="bi bi-people"></i>
+                Students
+            </a>
+
+            <a class="side-link"
+               th:href="@{/admin/teachers}"
+               th:classappend="${active == 'teachers'} ? 'active'">
+                <i class="bi bi-person-workspace"></i>
+                Teacher Management
+            </a>
+
+            <a class="side-link"
+               th:href="@{/courses}"
+               th:classappend="${active == 'courses'} ? 'active'">
+                <i class="bi bi-book"></i>
+                Courses
+            </a>
+
+            <a class="side-link"
+               th:href="@{/enrollments}"
+               th:classappend="${active == 'enrollments'} ? 'active'">
+                <i class="bi bi-journal-check"></i>
+                Enrollments
+            </a>
+
+            <a class="side-link"
+               th:href="@{/admin/exams}"
+               th:classappend="${active == 'exams'} ? 'active'">
+                <i class="bi bi-file-earmark-text"></i>
+                Exam Management
+            </a>
+
+            <a class="side-link"
+               th:href="@{/admin/exam-results}"
+               th:classappend="${active == 'exam-results'} ? 'active'">
+                <i class="bi bi-award"></i>
+                Exam Results
+            </a>
+
+            <a class="side-link"
+               th:href="@{/admin/fees}"
+               th:classappend="${active == 'fees'} ? 'active'">
+                <i class="bi bi-cash-stack"></i>
+                Fee Management
+            </a>
+
+            <a class="side-link"
+               th:href="@{/admin/attendance}"
+               th:classappend="${active == 'attendance'} ? 'active'">
+                <i class="bi bi-calendar-check"></i>
+                Attendance
+            </a>
+
+        </th:block>
+
+
+        <!-- ================= TEACHER MENU ================= -->
+        <th:block th:if="${currentRole == 'TEACHER'}">
+
+            <a class="side-link"
+               th:href="@{/teacher/dashboard}"
+               th:classappend="${active == 'dashboard'} ? 'active'">
+                <i class="bi bi-speedometer2"></i>
+                Dashboard
+            </a>
+
+            <a class="side-link"
+               th:href="@{/teacher/courses}"
+               th:classappend="${active == 'teacher-courses'} ? 'active'">
+                <i class="bi bi-book"></i>
+                My Courses
+            </a>
+
+            <a class="side-link"
+               th:href="@{/teacher/students}"
+               th:classappend="${active == 'teacher-students'} ? 'active'">
+                <i class="bi bi-people"></i>
+                My Students
+            </a>
+
+            <a class="side-link"
+               th:href="@{/teacher/attendance}"
+               th:classappend="${active == 'attendance'} ? 'active'">
+                <i class="bi bi-calendar-check"></i>
+                Attendance
+            </a>
+
+            <a class="side-link"
+               th:href="@{/teacher/attendance/history}"
+               th:classappend="${active == 'attendance-history'} ? 'active'">
+                <i class="bi bi-clock-history"></i>
+                Attendance History
+            </a>
+
+            <a class="side-link"
+               th:href="@{/teacher/exams}"
+               th:classappend="${active == 'teacher-exams'} ? 'active'">
+                <i class="bi bi-file-earmark-text"></i>
+                Examinations & Grades
+            </a>
+
+            <a class="side-link"
+               th:href="@{/teacher/profile}"
+               th:classappend="${active == 'teacher-profile'} ? 'active'">
+                <i class="bi bi-person-vcard"></i>
+                My Profile
+            </a>
+
+        </th:block>
+
+
+        <!-- ================= STUDENT MENU ================= -->
+        <th:block th:if="${currentRole == 'STUDENT'}">
+
+            <a class="side-link"
+               th:href="@{/student/dashboard}"
+               th:classappend="${active == 'dashboard'} ? 'active'">
+                <i class="bi bi-speedometer2"></i>
+                Dashboard
+            </a>
+
+            <a class="side-link"
+               th:href="@{/student/courses}"
+               th:classappend="${active == 'courses'} ? 'active'">
+                <i class="bi bi-journal-bookmark"></i>
+                My Courses
+            </a>
+
+            <a class="side-link"
+               th:href="@{/student/courses/available}"
+               th:classappend="${active == 'available-courses'} ? 'active'">
+                <i class="bi bi-search"></i>
+                Available Courses
+            </a>
+
+            <a class="side-link"
+               th:href="@{/student/attendance}"
+               th:classappend="${active == 'attendance'} ? 'active'">
+                <i class="bi bi-calendar-check"></i>
+                My Attendance
+            </a>
+
+            <a class="side-link"
+               th:href="@{/student/exam-results}"
+               th:classappend="${active == 'exam-results'} ? 'active'">
+                <i class="bi bi-award"></i>
+                My Exam Results
+            </a>
+
+            <a class="side-link"
+               th:href="@{/student/fees}"
+               th:classappend="${active == 'fees'} ? 'active'">
+                <i class="bi bi-cash-stack"></i>
+                My Fees
+            </a>
+
+            <a class="side-link"
+               th:href="@{/student/profile}"
+               th:classappend="${active == 'profile'} ? 'active'">
+                <i class="bi bi-person-vcard"></i>
+                My Profile
+            </a>
+
+        </th:block>
+
+    </nav>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+        Signed in as<br>
+        <strong class="text-white"
+                th:text="${currentUser}">
+            user
+        </strong>
+    </div>
+
+</aside>
+
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="app-main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+
+        <button type="button"
+                class="menu-toggle"
+                id="sidebarToggle"
+                aria-label="Open menu">
+            <i class="bi bi-list"></i>
+        </button>
+
+        <h1 th:text="${title}">
+            Page title
+        </h1>
+
+        <span class="badge bg-primary d-none d-sm-inline"
+              th:text="${currentRole}">
+            ROLE
+        </span>
+
+        <!-- Logout -->
+        <form th:action="@{/logout}"
+              method="post"
+              class="m-0">
+
+            <button type="submit"
+                    class="btn btn-sm btn-outline-secondary">
+
+                <i class="bi bi-box-arrow-right"></i>
+                Logout
+
+            </button>
+
+        </form>
+
+    </header>
+
+
+    <!-- Page Content -->
+    <main class="content">
+
+        <div th:replace="~{fragments/header :: messages}"></div>
+
+        <th:block th:replace="${content}"></th:block>
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<script th:src="@{/js/app.js}"></script>
+
+</body>
+</html>

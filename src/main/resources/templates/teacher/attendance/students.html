@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/main :: layout('Mark Attendance', 'attendance', ~{::section})}">
+
+<body>
+<section>
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-1">Mark Attendance</h3>
+            <p class="text-muted mb-0">
+                Course:
+                <strong th:text="${course.name}"></strong>
+                (<span th:text="${course.courseCode}"></span>)
+            </p>
+        </div>
+
+        <a th:href="@{/teacher/attendance}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i>
+            Back
+        </a>
+    </div>
+
+    <div th:if="${successMessage}"
+         class="alert alert-success"
+         th:text="${successMessage}"></div>
+
+    <div th:if="${errorMessage}"
+         class="alert alert-danger"
+         th:text="${errorMessage}"></div>
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold">
+                <i class="bi bi-people text-primary"></i>
+                Enrolled Students
+            </h5>
+        </div>
+
+        <div class="card-body">
+
+            <div th:if="${#lists.isEmpty(students)}"
+                 class="alert alert-info mb-0">
+                No students are enrolled in this course.
+            </div>
+
+            <div class="table-responsive"
+                 th:if="${not #lists.isEmpty(students)}">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                    <tr>
+                        <th>#</th>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>Attendance Date</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="student, stat : ${students}">
+
+                        <td th:text="${stat.count}"></td>
+
+                        <td class="fw-semibold"
+                            th:text="${student.name}">
+                        </td>
+
+                        <td th:text="${student.email}"></td>
+
+                        <td colspan="4">
+
+                            <form th:action="@{/teacher/attendance/mark}"
+                                  method="post"
+                                  class="row g-2 align-items-center">
+
+                                <input type="hidden"
+                                       name="studentId"
+                                       th:value="${student.id}">
+
+                                <input type="hidden"
+                                       name="courseId"
+                                       th:value="${course.id}">
+
+                                <div class="col-lg-3">
+                                    <input type="date"
+                                           name="attendanceDate"
+                                           class="form-control form-control-sm"
+                                           th:value="${attendanceDate}"
+                                           required>
+                                </div>
+
+                                <div class="col-lg-3">
+                                    <select name="status"
+                                            class="form-select form-select-sm"
+                                            required>
+
+                                        <option value="">
+                                            Select Status
+                                        </option>
+
+                                        <option th:each="status : ${attendanceStatuses}"
+                                                th:value="${status}"
+                                                th:text="${status}">
+                                        </option>
+
+                                    </select>
+                                </div>
+
+                                <div class="col-lg-3">
+                                    <input type="text"
+                                           name="remarks"
+                                           class="form-control form-control-sm"
+                                           placeholder="Remarks">
+                                </div>
+
+                                <div class="col-lg-3">
+                                    <button type="submit"
+                                            class="btn btn-primary btn-sm w-100">
+                                        <i class="bi bi-check-circle"></i>
+                                        Save
+                                    </button>
+                                </div>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+</body>
+</html>

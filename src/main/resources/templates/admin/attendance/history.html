@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Attendance History</title>
+</head>
+<body>
+
+<th:block th:replace="~{layout/main :: layout('Attendance History', 'attendance', ~{::section})}">
+<section class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Attendance History</h2>
+            <p class="text-muted">View attendance records by course and date</p>
+        </div>
+
+        <a th:href="@{/admin/attendance}"
+           class="btn btn-primary">
+            Record Attendance
+        </a>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+
+            <form th:action="@{/admin/attendance/history}"
+                  method="get"
+                  class="row g-3">
+
+                <div class="col-md-5">
+                    <label class="form-label">Course</label>
+                    <select name="courseId"
+                            class="form-select"
+                            required>
+                        <option value="">Select Course</option>
+                        <option th:each="course : ${courses}"
+                                th:value="${course.id}"
+                                th:selected="${selectedCourseId != null and selectedCourseId == course.id}"
+                                th:text="${course.name}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col-md-5">
+                    <label class="form-label">Date</label>
+                    <input type="date"
+                           name="date"
+                           class="form-control"
+                           th:value="${selectedDate}"
+                           required>
+                </div>
+
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit"
+                            class="btn btn-primary w-100">
+                        Search
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-white">
+            <h5 class="mb-0">Attendance Records</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div th:if="${attendances == null}"
+                 class="alert alert-info">
+                Please select a course and date to view attendance.
+            </div>
+
+            <div th:if="${attendances != null and #lists.isEmpty(attendances)}"
+                 class="alert alert-warning">
+                No attendance records found for this selection.
+            </div>
+
+            <div class="table-responsive"
+                 th:if="${attendances != null and !#lists.isEmpty(attendances)}">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Attendance Date</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr th:each="attendance, stat : ${attendances}">
+                            <td th:text="${stat.count}"></td>
+                            <td th:text="${attendance.student.name}"></td>
+                            <td th:text="${attendance.student.email}"></td>
+                            <td th:text="${attendance.attendanceDate}"></td>
+
+                            <td>
+                                <span class="badge bg-success"
+                                      th:if="${attendance.status.name() == 'PRESENT'}">
+                                    PRESENT
+                                </span>
+
+                                <span class="badge bg-danger"
+                                      th:if="${attendance.status.name() == 'ABSENT'}">
+                                    ABSENT
+                                </span>
+
+                                <span class="badge bg-warning text-dark"
+                                      th:if="${attendance.status.name() == 'LATE'}">
+                                    LATE
+                                </span>
+
+                                <span class="badge bg-info text-dark"
+                                      th:if="${attendance.status.name() == 'EXCUSED'}">
+                                    EXCUSED
+                                </span>
+                            </td>
+
+                            <td th:text="${attendance.remarks != null and !#strings.isEmpty(attendance.remarks) ? attendance.remarks : '-'}"></td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+	</section>
+	</th:block>
+
+</body>
+</html>

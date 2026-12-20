@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exam Results</title>
+</head>
+<body>
+
+<th:block th:replace="~{layout/main :: layout('Exam Results', 'exam-results', ~{::section})}">
+
+<section class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Exam Results</h2>
+            <p class="text-muted mb-0">Manage student examination results</p>
+        </div>
+
+        <a th:href="@{/admin/exam-results/create}"
+           class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Add Result
+        </a>
+    </div>
+
+    <div th:if="${successMessage}"
+         class="alert alert-success"
+         th:text="${successMessage}">
+    </div>
+
+    <div th:if="${errorMessage}"
+         class="alert alert-danger"
+         th:text="${errorMessage}">
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Exam</th>
+                            <th>Student</th>
+                            <th>Marks</th>
+                            <th>Grade</th>
+                            <th>Result</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="result, stat : ${results}">
+
+                            <td th:text="${stat.count}"></td>
+
+                            <td th:text="${result.exam.examName}"></td>
+
+                            <td th:text="${result.student.name}"></td>
+
+                            <td>
+                                <span th:text="${result.marksObtained}"></span>
+                                /
+                                <span th:text="${result.exam.totalMarks}"></span>
+                            </td>
+
+                            <td>
+                                <span class="badge bg-primary"
+                                      th:text="${result.grade}">
+                                </span>
+                            </td>
+
+                            <td>
+                                <span th:if="${result.resultStatus == 'PASS'}"
+                                      class="badge bg-success">
+                                    PASS
+                                </span>
+
+                                <span th:if="${result.resultStatus == 'FAIL'}"
+                                      class="badge bg-danger">
+                                    FAIL
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="d-flex gap-2">
+
+                                    <a th:href="@{/admin/exam-results/edit/{id}(id=${result.id})}"
+                                       class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+
+                                    <form th:action="@{/admin/exam-results/delete/{id}(id=${result.id})}"
+                                          method="post"
+                                          onsubmit="return confirm('Delete this result?')">
+
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(results)}">
+                            <td colspan="7" class="text-center text-muted py-4">
+                                No exam results found.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+</th:block>
+
+</body>
+</html>

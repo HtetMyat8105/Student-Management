@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/main :: layout('My Profile', 'profile', ~{::section})}">
+
+<section>
+
+    <style>
+        .profile-card {
+            border: 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        .profile-avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #e8f0ff;
+            color: #0d6efd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            margin: 0 auto 15px;
+        }
+
+        .profile-label {
+            color: #6c757d;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .profile-value {
+            font-weight: 600;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-info {
+            padding: 17px;
+            background: #f8f9fa;
+            border-radius: 9px;
+            height: 100%;
+        }
+    </style>
+
+    <!-- Page Heading -->
+    <div class="mb-4">
+        <h3 class="fw-bold mb-1">My Profile</h3>
+        <p class="text-muted mb-0">
+            View your personal and academic information.
+        </p>
+    </div>
+
+    <!-- Profile Not Found -->
+    <div th:if="${profileNotFound}" class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        Student profile not found. Please contact the administrator.
+    </div>
+
+    <div class="row g-4" th:if="${profile != null}">
+
+        <!-- Profile Summary -->
+        <div class="col-lg-4">
+
+            <div class="card profile-card">
+                <div class="card-body text-center p-4">
+
+                    <div class="profile-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <h5 class="fw-bold mb-1"
+                        th:text="${profile.name}">
+                        Student Name
+                    </h5>
+
+                    <p class="text-muted mb-3"
+                       th:text="${profile.email}">
+                        student@email.com
+                    </p>
+
+                    <span class="badge bg-success">
+                        <i class="bi bi-check-circle me-1"></i>
+                        Active Student
+                    </span>
+
+                    <hr>
+
+                    <div class="text-start">
+                        <p class="mb-2">
+                            <small class="text-muted">Student ID</small>
+                        </p>
+                        <h6 class="fw-bold" th:text="${profile.id}"></h6>
+
+                        <p class="mb-2 mt-3">
+                            <small class="text-muted">Username</small>
+                        </p>
+                        <h6 class="fw-bold"
+                            th:text="${account.username}">
+                        </h6>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Personal Information -->
+        <div class="col-lg-8">
+
+            <div class="card profile-card h-100">
+                <div class="card-header bg-white py-3">
+                    <h5 class="fw-bold mb-0">
+                        <i class="bi bi-person-vcard me-2"></i>
+                        Personal Information
+                    </h5>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <div class="profile-info">
+                                <div class="profile-label">Full Name</div>
+                                <div class="profile-value"
+                                     th:text="${profile.name}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="profile-info">
+                                <div class="profile-label">Email Address</div>
+                                <div class="profile-value"
+                                     th:text="${profile.email}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="profile-info">
+                                <div class="profile-label">Phone Number</div>
+                                <div class="profile-value"
+                                     th:text="${profile.phone != null and !#strings.isEmpty(profile.phone)} ? ${profile.phone} : 'Not provided'">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="profile-info">
+                                <div class="profile-label">Age</div>
+                                <div class="profile-value"
+                                     th:text="${profile.age}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="profile-info">
+                                <div class="profile-label">Assigned Course</div>
+                                <div class="profile-value"
+                                     th:text="${profile.course != null} ? ${profile.course.name} : 'Not assigned'">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="profile-info">
+                                <div class="profile-label">Account Status</div>
+                                <div class="profile-value"
+                                     th:text="${account.enabled} ? 'Active' : 'Disabled'">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+</html>

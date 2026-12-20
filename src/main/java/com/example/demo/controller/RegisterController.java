@@ -1,3 +1,4 @@
+
 package com.example.demo.controller;
 
 import org.springframework.stereotype.Controller;
@@ -9,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.example.demo.dto.RegisterForm;
+import com.example.demo.service.CourseService;
 import com.example.demo.service.RegistrationService;
 
 import jakarta.validation.Valid;
@@ -17,15 +19,22 @@ import jakarta.validation.Valid;
 public class RegisterController {
 
     private final RegistrationService registrationService;
+    private final CourseService courseService;
 
-    public RegisterController(RegistrationService registrationService) {
+    public RegisterController(
+            RegistrationService registrationService,
+            CourseService courseService) {
+
         this.registrationService = registrationService;
+        this.courseService = courseService;
     }
 
     @GetMapping("/register")
     public String registerForm(Model model) {
 
         model.addAttribute("registerForm", new RegisterForm());
+
+        loadCourses(model);
 
         return "register";
     }
@@ -37,8 +46,9 @@ public class RegisterController {
             Model model,
             RedirectAttributes redirectAttributes) {
 
-    	if (form.getPassword() == null
-    	        || !form.getPassword().equals(form.getConfirmPassword())) {
+        if (form.getPassword() == null
+                || !form.getPassword().equals(form.getConfirmPassword())) {
+
             result.rejectValue(
                     "confirmPassword",
                     "password.mismatch",
@@ -46,10 +56,12 @@ public class RegisterController {
         }
 
         if (result.hasErrors()) {
+            loadCourses(model);
             return "register";
         }
 
         try {
+
             registrationService.register(form);
 
             redirectAttributes.addFlashAttribute(
@@ -62,7 +74,13 @@ public class RegisterController {
 
             model.addAttribute("registerError", ex.getMessage());
 
+            loadCourses(model);
+
             return "register";
         }
+    }
+
+    private void loadCourses(Model model) {
+        model.addAttribute("courses", courseService.getAllCourses());
     }
 }
