@@ -123,46 +123,58 @@ public class StudentDashboardController {
         return "student/profile";
     }
 
-    // MY COURSES
+ // MY COURSES
     @GetMapping("/courses")
     public String myCourses(
             Authentication authentication,
             Model model) {
 
+        model.addAttribute("active", "courses");
+        model.addAttribute("profileNotFound", true);
+        model.addAttribute("enrollments",
+                Collections.emptyList());
+
         Optional<AppUser> account =
-                userRepository.findByUsername(authentication.getName());
+                userRepository.findByUsername(
+                        authentication.getName());
 
         if (account.isEmpty()) {
             return "redirect:/login";
         }
 
         AppUser user = account.get();
+
         model.addAttribute("account", user);
 
-        if (user.getEmail() == null || user.getEmail().isBlank()) {
-            model.addAttribute("profileNotFound", true);
-            model.addAttribute("enrollments",
-                    Collections.emptyList());
+        if (user.getEmail() == null ||
+                user.getEmail().isBlank()) {
+
             return "student/courses";
         }
 
         Optional<Student> profile =
-                studentRepository.findByEmailIgnoreCase(user.getEmail());
+                studentRepository.findByEmailIgnoreCase(
+                        user.getEmail());
 
         if (profile.isEmpty()) {
-            model.addAttribute("profileNotFound", true);
-            model.addAttribute("enrollments",
-                    Collections.emptyList());
-        } else {
-            model.addAttribute("profile", profile.get());
-            model.addAttribute("enrollments",
-                    enrollmentService.getCoursesByStudentId(
-                            profile.get().getId()));
+            return "student/courses";
         }
+
+        Student student = profile.get();
+
+        model.addAttribute("profile", student);
+        model.addAttribute("profileNotFound", false);
+
+        model.addAttribute("enrollments",
+                enrollmentService.getAllEnrollments()
+                        .stream()
+                        .filter(e -> e.getStudent() != null
+                                && e.getStudent().getId()
+                                .equals(student.getId()))
+                        .toList());
 
         return "student/courses";
     }
-
     // MY ATTENDANCE
     @GetMapping("/attendance")
     public String myAttendance(

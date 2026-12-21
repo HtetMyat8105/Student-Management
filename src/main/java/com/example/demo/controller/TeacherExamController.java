@@ -1,4 +1,3 @@
-
 package com.example.demo.controller;
 
 import java.util.List;
@@ -20,10 +19,10 @@ import com.example.demo.model.Role;
 import com.example.demo.model.Student;
 import com.example.demo.model.Teacher;
 import com.example.demo.repository.EnrollmentRepository;
-import com.example.demo.repository.ExamRepository;
 import com.example.demo.repository.ExamResultRepository;
 import com.example.demo.repository.TeacherRepository;
 import com.example.demo.repository.UserRepository;
+import com.example.demo.service.ExamService;
 import com.example.demo.service.ExamResultService;
 
 @Controller
@@ -31,27 +30,27 @@ import com.example.demo.service.ExamResultService;
 @PreAuthorize("hasRole('TEACHER')")
 public class TeacherExamController {
 
-    private final ExamRepository examRepository;
+    private final ExamService examService;
+    private final ExamResultService resultService;
     private final ExamResultRepository resultRepository;
     private final EnrollmentRepository enrollmentRepository;
     private final TeacherRepository teacherRepository;
     private final UserRepository userRepository;
-    private final ExamResultService resultService;
 
     public TeacherExamController(
-            ExamRepository examRepository,
+            ExamService examService,
+            ExamResultService resultService,
             ExamResultRepository resultRepository,
             EnrollmentRepository enrollmentRepository,
             TeacherRepository teacherRepository,
-            UserRepository userRepository,
-            ExamResultService resultService) {
+            UserRepository userRepository) {
 
-        this.examRepository = examRepository;
+        this.examService = examService;
+        this.resultService = resultService;
         this.resultRepository = resultRepository;
         this.enrollmentRepository = enrollmentRepository;
         this.teacherRepository = teacherRepository;
         this.userRepository = userRepository;
-        this.resultService = resultService;
     }
 
     // 1. Teacher Exam List
@@ -63,7 +62,8 @@ public class TeacherExamController {
         Teacher teacher = getLoggedInTeacher(authentication);
 
         List<Exam> exams =
-                examRepository.findExamsByTeacherId(teacher.getId());
+                examService.getExamsByTeacherId(
+                        teacher.getId());
 
         model.addAttribute("teacher", teacher);
         model.addAttribute("exams", exams);
@@ -71,7 +71,7 @@ public class TeacherExamController {
         return "teacher/exams/index";
     }
 
-    // 2. View enrolled students and exam results
+    // 2. View Students and Results
     @GetMapping("/{examId}/students")
     public String students(
             @PathVariable Long examId,
@@ -81,10 +81,13 @@ public class TeacherExamController {
 
         Teacher teacher = getLoggedInTeacher(authentication);
 
-        Exam exam = examRepository.findByIdAndTeacherId(
-                examId, teacher.getId()).orElse(null);
+        Exam exam = examService
+                .getExamByIdAndTeacherId(
+                        examId, teacher.getId())
+                .orElse(null);
 
         if (exam == null) {
+
             redirectAttributes.addFlashAttribute(
                     "errorMessage",
                     "Exam not found or you do not have permission.");
@@ -97,7 +100,8 @@ public class TeacherExamController {
                         exam.getCourse().getId());
 
         List<ExamResult> results =
-                resultRepository.findResultsWithStudentByExamId(examId);
+                resultRepository.findResultsWithStudentByExamId(
+                        examId);
 
         Map<Long, ExamResult> resultMap = results.stream()
                 .collect(Collectors.toMap(
@@ -115,7 +119,7 @@ public class TeacherExamController {
         return "teacher/exams/students";
     }
 
-    // 3. Save or update student result
+    // 3. Save or Update Student Result
     @PostMapping("/{examId}/save-result")
     public String saveResult(
             @PathVariable Long examId,
@@ -125,7 +129,9 @@ public class TeacherExamController {
             RedirectAttributes redirectAttributes) {
 
         try {
-            Teacher teacher = getLoggedInTeacher(authentication);
+
+            Teacher teacher =
+                    getLoggedInTeacher(authentication);
 
             resultService.saveTeacherResult(
                     teacher.getId(),
@@ -140,18 +146,21 @@ public class TeacherExamController {
         } catch (IllegalArgumentException e) {
 
             redirectAttributes.addFlashAttribute(
-                    "errorMessage", e.getMessage());
+                    "errorMessage",
+                    e.getMessage());
         }
 
-        return "redirect:/teacher/exams/" + examId + "/students";
+        return "redirect:/teacher/exams/"
+                + examId + "/students";
     }
 
-    // 4. Get logged-in teacher
+    // 4. Get Logged-in Teacher
     private Teacher getLoggedInTeacher(
             Authentication authentication) {
 
         if (authentication == null
                 || !authentication.isAuthenticated()) {
+
             throw new IllegalArgumentException(
                     "Please login first.");
         }
@@ -163,11 +172,13 @@ public class TeacherExamController {
                                 "User account not found."));
 
         if (user.getRole() != Role.TEACHER) {
+
             throw new IllegalArgumentException(
                     "Teacher account required.");
         }
 
-        return teacherRepository.findByUserId(user.getId())
+        return teacherRepository
+                .findByUserId(user.getId())
                 .orElseThrow(() ->
                         new IllegalArgumentException(
                                 "Teacher profile not found."));

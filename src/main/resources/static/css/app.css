@@ -37,21 +37,70 @@ body {
   align-items: center;
   gap: 10px;
 }
-.sidebar-nav { padding: 14px 10px; flex: 1; overflow-y: auto; }
+.sidebar-nav {
+  padding: 14px 10px;
+  flex: 1;
+  overflow-y: auto;
+}
+
 .side-link {
   display: flex;
   align-items: center;
   gap: 12px;
+
+  width: 100%;
+  min-height: 44px;
+  box-sizing: border-box;
+
   padding: 11px 14px;
   margin-bottom: 4px;
+
   border-radius: 8px;
+
   color: #cdd7f0;
   text-decoration: none;
-  font-size: .95rem;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 22px;
+
+  transition: background-color .2s ease,
+              color .2s ease;
 }
-.side-link:hover { background: var(--navy-700); color: #fff; }
-.side-link.active { background: #fff; color: var(--navy-800); font-weight: 600; }
-.side-link.disabled { opacity: .55; pointer-events: none; }
+
+/* Sidebar Icon Size */
+.side-link i {
+  font-size: 18px;
+  width: 20px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+/* Hover */
+.side-link:hover {
+  background: var(--navy-700);
+  color: #fff;
+}
+
+/* Active Menu */
+.side-link.active {
+  background: #fff;
+  color: var(--navy-800);
+  font-weight: 600;
+}
+
+/* Active Menu Hover */
+.side-link.active:hover {
+  background: #fff;
+  color: var(--navy-800);
+}
+
+/* Disabled Menu */
+.side-link.disabled {
+  opacity: .55;
+  pointer-events: none;
+}
 .side-badge {
   margin-left: auto;
   font-size: .65rem;
@@ -120,4 +169,104 @@ body {
   .menu-toggle { display: inline-block; }
   .topbar { padding: 10px 14px; }
   .content { padding: 16px; }
+}
+
+.attendance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.attendance-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Course Grid */
+
+.attendance-course-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Course Card */
+
+.attendance-course-card {
+    height: 100%;
+    border-radius: 15px;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.attendance-course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Card Body */
+
+.attendance-course-card .card-body {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    height: 100%;
+}
+
+/* Course Title */
+
+.attendance-course-card .course-title {
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* Course Description */
+
+.attendance-course-card .course-description {
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+/* View Students Button */
+
+.attendance-course-card .course-actions {
+    margin-top: auto;
+}
+
+.attendance-course-card .course-actions .btn {
+    border-radius: 8px;
+    padding: 10px;
+}
+
+/* Tablet */
+
+@media (max-width: 992px) {
+
+    .attendance-course-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 576px) {
+
+    .attendance-course-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .attendance-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .attendance-actions {
+        width: 100%;
+    }
+
 }

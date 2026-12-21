@@ -1,33 +1,135 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
-<head th:replace="~{fragments/header :: head('Login')}"></head>
+
+<head th:replace="~{fragments/header :: head('Login')}">
+</head>
+
 <body>
-  <div th:replace="~{fragments/header :: nav}"></div>
 
-  <div class="container" style="max-width: 420px">
-    <h3 class="mb-3">Login</h3>
-	
-	<div class="alert alert-success"
-	     th:if="${successMessage}"
-	     th:text="${successMessage}">
-	</div>
-	
-    <div class="alert alert-danger" th:if="${param.error}">
-      Invalid username or password
-    </div>
-    <div class="alert alert-success" th:if="${param.logout}">
-      You have been logged out
+    <div th:replace="~{fragments/header :: nav}"></div>
+
+    <div class="container mt-4" style="max-width: 420px">
+
+        <h3 class="mb-3">Login</h3>
+
+        <div class="alert alert-success"
+             th:if="${successMessage}"
+             th:text="${successMessage}">
+        </div>
+
+        <!-- Account Locked -->
+        <div class="alert alert-warning"
+             th:if="${remainingSeconds != null}">
+
+            <h5>Account Temporarily Locked</h5>
+
+            <p>Too many failed login attempts.</p>
+
+            <p class="mb-1">Please wait:</p>
+
+            <h2 id="countdown"
+                class="text-danger"
+                th:attr="data-seconds=${remainingSeconds}">
+            </h2>
+
+            <small>Minutes : Seconds</small>
+
+        </div>
+
+        <!-- Invalid Login -->
+        <div class="alert alert-danger"
+             th:if="${param.error != null
+                      and remainingSeconds == null}">
+
+            Invalid username or password
+
+        </div>
+
+        <div class="alert alert-success"
+             th:if="${param.logout}">
+
+            You have been logged out
+
+        </div>
+
+        <form method="post" th:action="@{/login}">
+
+            <div class="mb-3">
+
+                <input class="form-control"
+                       name="username"
+                       placeholder="Username"
+                       required
+                       autofocus>
+
+            </div>
+
+            <div class="mb-3">
+
+                <input class="form-control"
+                       type="password"
+                       name="password"
+                       placeholder="Password"
+                       required>
+
+            </div>
+			
+			<div th:if="${param.resetSuccess}"
+			     class="alert alert-success">
+			    Password reset successful! Please login with your new password.
+			</div>
+			
+            <button class="btn btn-primary w-100"
+                    type="submit"
+                    th:disabled="${remainingSeconds != null}">
+
+                Login
+
+            </button>
+			
+			<div class="text-center mt-3">
+			    <a th:href="@{/forgot-password}">
+			        Forgot Password?
+			    </a>
+			</div>
+
+        </form>
+
     </div>
 
-    <form method="post" th:action="@{/login}">
-      <div class="mb-3">
-        <input class="form-control" name="username" placeholder="Username" autofocus>
-      </div>
-      <div class="mb-3">
-        <input class="form-control" type="password" name="password" placeholder="Password">
-      </div>
-      <button class="btn btn-primary w-100">Login</button>
-    </form>
-  </div>
+    <script>
+        const countdown =
+                document.getElementById("countdown");
+
+        if (countdown) {
+
+            let seconds =
+                    Number(countdown.dataset.seconds);
+
+            function updateCountdown() {
+
+                const minutes = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+
+                countdown.textContent =
+                    String(minutes).padStart(2, "0")
+                    + ":"
+                    + String(secs).padStart(2, "0");
+
+                if (seconds <= 0) {
+                    clearInterval(timer);
+                    window.location.href = "/login";
+                    return;
+                }
+
+                seconds--;
+            }
+
+            const timer = setInterval(updateCountdown, 1000);
+
+            updateCountdown();
+        }
+    </script>
+
 </body>
 </html>

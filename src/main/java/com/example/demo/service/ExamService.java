@@ -1,4 +1,3 @@
-
 package com.example.demo.service;
 
 import java.util.List;
@@ -8,6 +7,7 @@ import com.example.demo.model.Exam;
 
 public interface ExamService {
 
+    // Admin
     List<Exam> getAllExams();
 
     Optional<Exam> getExamById(Long id);
@@ -17,4 +17,10 @@ public interface ExamService {
     Exam saveExam(Exam exam);
 
     void deleteExam(Long id);
+
+    // Teacher
+    List<Exam> getExamsByTeacherId(Long teacherId);
+
+    Optional<Exam> getExamByIdAndTeacherId(
+            Long examId, Long teacherId);
 }

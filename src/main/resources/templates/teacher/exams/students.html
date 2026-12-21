@@ -1,106 +1,89 @@
-
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
-      th:replace="~{layout/main :: layout('Students & Marks', 'teacher-exams', ~{::section})}">
-
+th:replace="~{layout/main :: layout('Student Grades', 'teacher-exams', ~{::section})}">
 <body>
 <section>
 
-    <div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
 
-        <!-- Page Header -->
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3>Student Grades</h3>
+            <p class="text-muted mb-0">
+                Enter or update student exam marks.
+            </p>
+        </div>
 
-            <div>
-                <h3 class="fw-bold mb-1">Students & Marks</h3>
-                <p class="text-muted mb-0">
-                    Enter and manage examination results.
-                </p>
+        <a th:href="@{/teacher/exams}"
+           class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back
+        </a>
+
+    </div>
+
+    <div th:if="${successMessage}"
+         class="alert alert-success"
+         th:text="${successMessage}">
+    </div>
+
+    <div th:if="${errorMessage}"
+         class="alert alert-danger"
+         th:text="${errorMessage}">
+    </div>
+
+    <!-- Exam Information -->
+
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body">
+
+            <h5 th:text="${exam.examName}"></h5>
+
+            <p>
+                <strong>Course:</strong>
+                <span th:text="${exam.course.name}"></span>
+            </p>
+
+            <p>
+                <strong>Exam Date:</strong>
+                <span th:text="${exam.examDate}"></span>
+            </p>
+
+            <p>
+                <strong>Total Marks:</strong>
+                <span th:text="${exam.totalMarks}"></span>
+            </p>
+
+            <p class="mb-0">
+                <strong>Passing Marks:</strong>
+                <span th:text="${exam.passingMarks}"></span>
+            </p>
+
+        </div>
+    </div>
+
+    <!-- Student List -->
+
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0">Enrolled Students</h5>
+        </div>
+
+        <div class="card-body">
+
+            <div th:if="${#lists.isEmpty(students)}"
+                 class="alert alert-info mb-0">
+                No students enrolled in this course.
             </div>
 
-            <a th:href="@{/teacher/exams}"
-               class="btn btn-outline-secondary">
-                <i class="bi bi-arrow-left"></i>
-                Back to Exams
-            </a>
+            <div class="table-responsive"
+                 th:unless="${#lists.isEmpty(students)}">
 
-        </div>
+                <table class="table table-bordered table-hover align-middle">
 
-        <!-- Messages -->
-        <div th:if="${successMessage}"
-             class="alert alert-success alert-dismissible fade show">
-            <span th:text="${successMessage}"></span>
-            <button type="button" class="btn-close"
-                    data-bs-dismiss="alert"></button>
-        </div>
-
-        <div th:if="${errorMessage}"
-             class="alert alert-danger alert-dismissible fade show">
-            <span th:text="${errorMessage}"></span>
-            <button type="button" class="btn-close"
-                    data-bs-dismiss="alert"></button>
-        </div>
-
-        <!-- Exam Information -->
-        <div class="card border-0 shadow-sm mb-4">
-
-            <div class="card-body">
-
-                <h5 class="fw-bold mb-3"
-                    th:text="${exam.examName}">
-                </h5>
-
-                <div class="row g-3">
-
-                    <div class="col-md-3">
-                        <small class="text-muted">Course</small>
-                        <p class="fw-semibold mb-0"
-                           th:text="${exam.course.name}"></p>
-                    </div>
-
-                    <div class="col-md-3">
-                        <small class="text-muted">Exam Date</small>
-                        <p class="fw-semibold mb-0"
-                           th:text="${exam.examDate}"></p>
-                    </div>
-
-                    <div class="col-md-3">
-                        <small class="text-muted">Total Marks</small>
-                        <p class="fw-semibold mb-0"
-                           th:text="${exam.totalMarks}"></p>
-                    </div>
-
-                    <div class="col-md-3">
-                        <small class="text-muted">Passing Marks</small>
-                        <p class="fw-semibold mb-0"
-                           th:text="${exam.passingMarks}"></p>
-                    </div>
-
-                </div>
-
-            </div>
-        </div>
-
-        <!-- Students Table -->
-        <div class="card border-0 shadow-sm">
-
-            <div class="card-header bg-white py-3">
-                <h5 class="mb-0 fw-semibold">
-                    <i class="bi bi-people me-2"></i>
-                    Enrolled Students
-                </h5>
-            </div>
-
-            <div class="card-body">
-
-                <div class="table-responsive"
-                     th:if="${not #lists.isEmpty(students)}">
-
-                    <table class="table table-hover align-middle">
-
-                        <thead class="table-light">
+                    <thead class="table-light">
                         <tr>
-                            <th>#</th>
+                            <th>No.</th>
                             <th>Student Name</th>
                             <th>Email</th>
                             <th>Marks</th>
@@ -108,26 +91,48 @@
                             <th>Status</th>
                             <th>Action</th>
                         </tr>
-                        </thead>
+                    </thead>
 
-                        <tbody>
+                    <tbody>
 
                         <tr th:each="student, stat : ${students}"
                             th:with="result=${resultMap[student.id]}">
 
                             <td th:text="${stat.count}"></td>
 
-                            <td>
-                                <strong th:text="${student.name}"></strong>
-                            </td>
+                            <td th:text="${student.name}"></td>
 
                             <td th:text="${student.email}"></td>
 
-                            <td style="min-width: 160px;">
+                            <td th:text="${result != null
+                                ? result.marksObtained : '-'}">
+                            </td>
+
+                            <td th:text="${result != null
+                                ? result.grade : '-'}">
+                            </td>
+
+                            <td>
+
+                                <span th:if="${result == null}"
+                                      class="badge bg-secondary">
+                                    Pending
+                                </span>
+
+                                <span th:if="${result != null}"
+                                      class="badge"
+                                      th:classappend="${result.resultStatus == 'PASS'
+                                          ? 'bg-success' : 'bg-danger'}"
+                                      th:text="${result.resultStatus}">
+                                </span>
+
+                            </td>
+
+                            <td>
 
                                 <form th:action="@{/teacher/exams/{id}/save-result(id=${exam.id})}"
                                       method="post"
-                                      class="d-flex align-items-center gap-2">
+                                      class="d-flex gap-2 align-items-center">
 
                                     <input type="hidden"
                                            th:name="${_csrf.parameterName}"
@@ -140,77 +145,33 @@
                                     <input type="number"
                                            name="marksObtained"
                                            class="form-control form-control-sm"
-                                           placeholder="Enter marks"
+                                           style="width: 90px;"
                                            min="0"
                                            th:max="${exam.totalMarks}"
                                            step="0.01"
-                                           required
-                                           th:value="${result != null ? result.marksObtained : ''}">
+                                           th:value="${result != null
+                                               ? result.marksObtained : ''}"
+                                           required>
 
-                            </td>
-
-                            <td>
-                                <span th:if="${result != null}"
-                                      class="badge bg-info"
-                                      th:text="${result.grade}">
-                                </span>
-
-                                <span th:if="${result == null}"
-                                      class="text-muted">-</span>
-                            </td>
-
-                            <td>
-                                <span th:if="${result != null and result.resultStatus == 'PASS'}"
-                                      class="badge bg-success">
-                                    PASS
-                                </span>
-
-                                <span th:if="${result != null and result.resultStatus == 'FAIL'}"
-                                      class="badge bg-danger">
-                                    FAIL
-                                </span>
-
-                                <span th:if="${result == null}"
-                                      class="badge bg-secondary">
-                                    Pending
-                                </span>
-                            </td>
-
-                            <td>
                                     <button type="submit"
-                                            class="btn btn-sm btn-primary">
+                                            class="btn btn-success btn-sm">
                                         <i class="bi bi-save"></i>
                                         Save
                                     </button>
 
                                 </form>
+
                             </td>
 
                         </tr>
 
-                        </tbody>
+                    </tbody>
 
-                    </table>
-
-                </div>
-
-                <!-- Empty State -->
-                <div th:if="${#lists.isEmpty(students)}"
-                     class="text-center py-5">
-
-                    <i class="bi bi-person-x display-4 text-muted"></i>
-
-                    <h5 class="mt-3">No Students Found</h5>
-
-                    <p class="text-muted mb-0">
-                        No students are enrolled in this course.
-                    </p>
-
-                </div>
+                </table>
 
             </div>
-        </div>
 
+        </div>
     </div>
 
 </section>
